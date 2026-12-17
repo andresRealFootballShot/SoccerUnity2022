@@ -2845,13 +2845,15 @@ MonoBehaviour:
     speed: 1
     managedKickInputSensibility: 0.02
     managedKickTimeSensibility: 2
-  controllerDistance: {fileID: 7665514520983759317}
   controllerAim: {fileID: 7665514520983759315}
   raycastAim: {fileID: 8645903839200241228}
   slashHUD: {fileID: 4870839351584678817}
   componentsPlayer: {fileID: 865301414014108576}
   timeScalePass: 0.5
   savedKickPeriod: 0.1
+  kickRadioTransform: {fileID: 4662072832088339227}
+  kickRadioOffset: {x: 0, y: 0, z: 0.16}
+  kickRadio2: 0.05
 --- !u!1 &2559729962654339175
 GameObject:
   m_ObjectHideFlags: 0
@@ -19104,7 +19106,7 @@ MonoBehaviour:
   startForwardAccelerationDistance: 2
   horizontalAccelerationDistance: 0.5
   backAccelerationDistance: 0.5
-  startForwardDecelerationDistance: 2
+  startForwardDecelerationDistance: 0.5
   horizontalDecelerationDistance: 0.5
   backDecelerationDistance: 0.5
   rotationSpeed: 500

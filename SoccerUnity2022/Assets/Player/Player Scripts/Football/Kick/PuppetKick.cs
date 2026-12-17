@@ -5,6 +5,7 @@ using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using static UnityEngine.Rendering.DebugUI;
 public class PuppetKick : PlayerComponent
@@ -26,7 +27,6 @@ public class PuppetKick : PlayerComponent
     public bool noButtonForPass;
     public KickParams conductionKickParams, passKickParams, shotKickParams;
     public ManagedKickParams conductionManagedKickParams, passManagedKickParams, shotManagedParams;
-    public ControllerDistance controllerDistance;
     public ControllerAim controllerAim;
     public MyRaycastHit raycastAim;
     
@@ -53,6 +53,18 @@ public class PuppetKick : PlayerComponent
     private bool inputReady = true;
     bool managedKick;
     Vector3 kickSavedForce;
+    [Tooltip("Transform del Decal Projector con el radio del jugador para golpear al balón")]
+    public Transform kickRadioTransform;
+    public Vector3 kickRadioOffset;
+    DecalProjector kickRadioDecal;
+    Vector3 kickRadioCenter { get => bodyTransform.TransformPoint(kickRadioOffset); }
+    float kickRadio { get => kickRadioDecal.size.x * 0.5f; }
+    public float kickRadio2 = 0.2f;
+    private void Awake()
+    {
+        if (kickRadioTransform != null) kickRadioDecal = kickRadioTransform.GetComponent<DecalProjector>();
+        if (kickRadioDecal == null) Debug.LogError("PuppetKick: kickRadioTransform no tiene DecalProjector, no se podrá golpear el balón", this);
+    }
     private IEnumerator Start()
     {
         currentKickParams = conductionKickParams;
@@ -71,15 +83,51 @@ public class PuppetKick : PlayerComponent
             DefenseKick();
         }else
         {
+
             AttackKick();
         }
         
     }
+    // En LateUpdate para usar la posición del cuerpo ya actualizada en este frame
+    void LateUpdate()
+    {
+        FollowBodyWithCircleDecal();
+    }
+    void FollowBodyWithCircleDecal()
+    {
+        if (kickRadioTransform == null || playerComponents == null) return;
+        // Se conserva la altura del decal para que el círculo siga en el suelo al saltar
+        Vector3 decalPosition = kickRadioCenter;
+        decalPosition.y = kickRadioTransform.position.y;
+        kickRadioTransform.position = decalPosition;
+    }
+    // El balón se puede golpear si alguna parte de él está dentro del círculo del decal (distancia horizontal)
+    bool IsBallInsideKickRadio()
+    {
+        if (kickRadioDecal == null || playerComponents == null) return false;
+        Vector3 centerToBall = ballPosition - kickRadioCenter;
+        centerToBall.y = 0;
+        float maxDistance = kickRadio + ballRadio- kickRadio2;
+        return centerToBall.sqrMagnitude <= maxDistance * maxDistance;
+    }
     void DefenseKick()
     {
-
+        DefenseKickParams();
+        ManagedKick();
+        CheckKick();
     }
     void AttackKick()
+    {
+        GetKickParams();
+        ManagedKick();
+        CheckKick();
+    }
+    void DefenseKickParams()
+    {
+        currentKickParams = passKickParams;
+        currentManagedKickParams = passManagedKickParams;
+    }
+    void GetKickParams()
     {
         bool shotKickDown = playerInput.actions["ShotKick"].WasPressedThisFrame();
         bool shotKickPressed = playerInput.actions["ShotKick"].IsPressed();
@@ -89,9 +137,6 @@ public class PuppetKick : PlayerComponent
         bool passKickDown = playerInput.actions["PassKick"].WasPressedThisFrame();
         bool passKickPressed = playerInput.actions["PassKick"].IsPressed();
         bool passKickUp = playerInput.actions["PassKick"].WasReleasedThisFrame();
-        bool lookAroundDown = playerInput.actions["LookAround"].WasPressedThisFrame();
-        bool lookAroundPressed = playerInput.actions["LookAround"].IsPressed();
-        bool lookAroundUp = playerInput.actions["LookAround"].WasReleasedThisFrame();
         if (conductionKickDown)
         {
             currentKickParams = conductionKickParams;
@@ -119,15 +164,6 @@ public class PuppetKick : PlayerComponent
             //playerData.managedKick = false;
             loadKick = 0;
 
-        }
-
-        if (lookAroundPressed)
-        {
-            LookAround();
-        }
-        if (lookAroundUp)
-        {
-            StopLookAround();
         }
         if (passKickUp)
         {
@@ -171,6 +207,25 @@ public class PuppetKick : PlayerComponent
         {
             if (!passKickPressed) loadKick = 0;
         }
+    }
+
+    void EyeholeKick()
+    {
+        
+        bool lookAroundDown = playerInput.actions["LookAround"].WasPressedThisFrame();
+        bool lookAroundPressed = playerInput.actions["LookAround"].IsPressed();
+        bool lookAroundUp = playerInput.actions["LookAround"].WasReleasedThisFrame();
+        
+
+        if (lookAroundPressed)
+        {
+            LookAround();
+        }
+        if (lookAroundUp)
+        {
+            StopLookAround();
+        }
+        
         bool kickPressed = playerInput.actions["Kick"].IsPressed();
         bool kickUp = playerInput.actions["Kick"].WasReleasedThisFrame();
         bool kickDown = playerInput.actions["Kick"].WasPressedThisFrame();
@@ -331,8 +386,10 @@ public class PuppetKick : PlayerComponent
     }
     void CheckKick()
     {
-        if (savedKickComputer&&savedKickAvailable && controllerDistance.isClose2())
+        
+        if (savedKickComputer&&savedKickAvailable && IsBallInsideKickRadio())
         {
+            
             KickEventArgs args = new KickEventArgs(kickSavedForce, ballRigidbody.velocity, ballRigidbody.angularVelocity, ballPosition, ComponentsPlayer.myMonoPlayerID.playerID.ToString());
             ballRigidbody.angularVelocity = Vector3.zero;
             ballRigidbody.velocity = kickSavedForce;
@@ -358,7 +415,7 @@ public class PuppetKick : PlayerComponent
     }
     void ExecuteKick()
     {
-        if (controllerDistance.isClose2())
+        if (IsBallInsideKickRadio())
         {
             if (raycastAim.isHitting)
             {

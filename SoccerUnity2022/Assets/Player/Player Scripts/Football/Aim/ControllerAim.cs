@@ -35,6 +35,7 @@ public class ControllerAim : PlayerComponent
     {
         MatchEvents.losePossession.AddListener(LosePossession);
         myRaycast = componentsPlayer.scriptsPlayer.raycastAim;
+        defensePoint.enabled = false;
     }
     void Awake()
     {
@@ -64,11 +65,8 @@ public class ControllerAim : PlayerComponent
             {
                 colorImage.gameObject.SetActive(false);
             }
-            if (!defensePoint.enabled)
-            {
-                defensePoint.enabled = true;
-            }
-            DefenseKick();
+            
+            //DefenseKick();
         }
         else
         {
@@ -168,7 +166,11 @@ public class ControllerAim : PlayerComponent
     }
     public void DefenseKick()
     {
-        if (controllerDistance.isClose2()||true)
+        if (!defensePoint.enabled)
+        {
+            defensePoint.enabled = true;
+        }
+        if (controllerDistance.isClose2())
         {
             Camera camara = componentsPlayer.camera;
             RectTransform circuloUI = defensePoint.rectTransform;

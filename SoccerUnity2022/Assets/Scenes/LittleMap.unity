@@ -11591,7 +11591,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -984064.7, y: 273563.75}
+  m_AnchoredPosition: {x: -1234554.6, y: 340467.1}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &394130359
@@ -14565,7 +14565,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -984064.7, y: 273563.75}
+  m_AnchoredPosition: {x: -1234554.6, y: 340467.1}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &521549656
@@ -17150,7 +17150,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -984064.7, y: 273563.75}
+  m_AnchoredPosition: {x: -1234554.6, y: 340467.1}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &651091725
@@ -20700,20 +20700,12 @@ PrefabInstance:
       objectReference: {fileID: 1096299856}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 1726501419340238580, guid: e3284c16d2bb3cf45b86960b74e3f948, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2092044233}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3284c16d2bb3cf45b86960b74e3f948, type: 3}
 --- !u!4 &816308391 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1637360130506968252, guid: e3284c16d2bb3cf45b86960b74e3f948, type: 3}
-  m_PrefabInstance: {fileID: 816308390}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &816308392 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1726501419340238580, guid: e3284c16d2bb3cf45b86960b74e3f948, type: 3}
   m_PrefabInstance: {fileID: 816308390}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &817684940 stripped
@@ -34866,7 +34858,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -984064.7, y: 273563.75}
+  m_AnchoredPosition: {x: -1234554.6, y: 340467.1}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1449852547
@@ -39614,7 +39606,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -984064.7, y: 273563.75}
+  m_AnchoredPosition: {x: -1234554.6, y: 340467.1}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1661541357
@@ -51203,62 +51195,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 423100729979538491, guid: f9e47ed75dcc1c74dbf31a207dae1d04, type: 3}
   m_PrefabInstance: {fileID: 2090067141}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2092044232
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2092044233}
-  - component: {fileID: 2092044234}
-  m_Layer: 0
-  m_Name: Decal Projector
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2092044233
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092044232}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: -0.0000000018626449, z: 0.0000000074505797, w: 0.70710677}
-  m_LocalPosition: {x: 3.869, y: 0.907, z: -2.36}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 816308392}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2092044234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092044232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0777d029ed3dffa4692f417d4aba19ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 2100000, guid: 5669691a4a0ac68408367d21d9373820, type: 2}
-  m_DrawDistance: 1000
-  m_FadeScale: 0.9
-  m_StartAngleFade: 180
-  m_EndAngleFade: 180
-  m_UVScale: {x: 1, y: 1}
-  m_UVBias: {x: 0, y: 0}
-  m_DecalLayerMask: 2
-  m_ScaleMode: 0
-  m_Offset: {x: 0, y: 0, z: 0.5}
-  m_Size: {x: 1.5, y: 1.5, z: 1}
-  m_FadeFactor: 1
 --- !u!1 &2092762479
 GameObject:
   m_ObjectHideFlags: 0

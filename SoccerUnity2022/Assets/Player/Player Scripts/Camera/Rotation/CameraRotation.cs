@@ -255,6 +255,12 @@ public class CameraRotation : PlayerComponent
 
         mouseX = Input.GetAxis("Mouse X") * controllerSpeed.speedMouseX * deltaTime ;
         mouseY = -Input.GetAxis("Mouse Y") * controllerSpeed.speedMouseY * deltaTime;
+        // Durante el golpeo dirigido el ratón define la dirección del golpeo, no debe girar la cámara
+        if (playerData.managedKick)
+        {
+            mouseX = 0;
+            mouseY = 0;
+        }
         
         Vector3 eulerCamera = pivot1CameraTransform.eulerAngles;
         float aux = mouseY + eulerCamera.x;
